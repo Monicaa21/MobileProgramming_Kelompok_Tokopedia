@@ -23,7 +23,6 @@ class CheckoutPage extends StatefulWidget {
   final int? price;
   final String? brand;
   final String? thumbnail;
-  final String? category;
 
   const CheckoutPage({
     super.key,
@@ -33,7 +32,6 @@ class CheckoutPage extends StatefulWidget {
     this.price,
     this.brand,
     this.thumbnail,
-    this.category,
   });
 
   @override
@@ -65,7 +63,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
           price: widget.price ?? 0,
           brand: widget.brand ?? '',
           thumbnail: widget.thumbnail ?? '',
-          category: widget.category ?? '',
         ),
       );
     }
@@ -176,13 +173,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
     final voucherApi = VoucherCounter.instance.api;
     if (voucherList.isNotEmpty) {
       try {
-        if (voucherApi == null) {
+        if (voucherApi == null)
           throw Exception('Voucher belum siap, coba lagi');
-        }
         await voucherApi.useVouchers([
           for (final d in voucherList) d.voucher.id,
         ]);
-        await VoucherCounter.instance.refresh(voucherApi);
       } catch (e) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
@@ -219,7 +214,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
           brand: barang.brand,
           thumbnail: barang.thumbnail,
           quantity: barang.quantity,
-          category: barang.category,
         ),
       );
     }
