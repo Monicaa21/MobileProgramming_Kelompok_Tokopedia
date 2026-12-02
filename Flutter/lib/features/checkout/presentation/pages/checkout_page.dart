@@ -611,48 +611,51 @@ class _CheckoutPageState extends State<CheckoutPage> {
               color: Colors.white,
               border: Border(top: BorderSide(color: Colors.grey.shade300)),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Total Tagihan',
-                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-                    ),
-                    Text(
-                      'Rp ${formatRp(totalBayar)}',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.deepGreen,
+            child: SafeArea(
+              top: false,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Total Tagihan',
+                        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                       ),
-                    ),
-                  ],
-                ),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.deepGreen,
-                    foregroundColor: Colors.white,
+                      Text(
+                        'Rp ${formatRp(totalBayar)}',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.deepGreen,
+                        ),
+                      ),
+                    ],
                   ),
-                  onPressed: _paying
-                      ? null
-                      : (saldoCukup
-                            ? () => bayarSekarang(totalBayar, totalQty)
-                            : _keTopUp),
-                  child: _paying
-                      ? SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : Text(saldoCukup ? 'Bayar Sekarang' : 'Top Up Saldo'),
-                ),
-              ],
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.deepGreen,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: _paying
+                        ? null
+                        : (saldoCukup
+                              ? () => bayarSekarang(totalBayar, totalQty)
+                              : _keTopUp),
+                    child: _paying
+                        ? SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : Text(saldoCukup ? 'Bayar Sekarang' : 'Top Up Saldo'),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
