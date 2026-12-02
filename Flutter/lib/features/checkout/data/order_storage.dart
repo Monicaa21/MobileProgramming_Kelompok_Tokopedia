@@ -9,7 +9,6 @@ class OrderItem {
   String brand;
   String thumbnail;
   int quantity;
-  String category;
 
   OrderItem({
     required this.title,
@@ -17,7 +16,6 @@ class OrderItem {
     required this.brand,
     required this.thumbnail,
     required this.quantity,
-    required this.category,
   });
 
   Map<String, dynamic> toMap() {
@@ -27,7 +25,6 @@ class OrderItem {
       'brand': brand,
       'thumbnail': thumbnail,
       'quantity': quantity,
-      'category' : category,
     };
   }
 
@@ -38,7 +35,6 @@ class OrderItem {
       brand: map['brand'] ?? '',
       thumbnail: map['thumbnail'] ?? '',
       quantity: map['quantity'] ?? 1,
-      category: map['category'] ?? '',
     );
   }
 }
