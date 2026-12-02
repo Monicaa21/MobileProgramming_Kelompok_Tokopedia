@@ -1,17 +1,20 @@
 import crypto from 'crypto';
 
 import dbExports from '../../../models/index.js';
-import { itemsData } from '../items/items-seed.js';
 
-const { Vouchers, Items} = dbExports;
+const { Vouchers } = dbExports;
 
-const SEED_CATEGORIES = [
-  ...new Set(
-    itemsData
-      .map((item) => item.category?.trim().toLowerCase())
-      .filter(Boolean)
-  ),
+const CATEGORIES = [
+  'footwear',
+  'bags',
+  'electronics',
+  'accessories',
+  'clothing',
+  'cosmetics',
+  'health',
+  'toys',
 ];
+
 // Probabilitas voucher keluar
 const DISCOUNT_WEIGHTS = [
   { discount: 5, weight: 32 }, 
@@ -33,30 +36,7 @@ const pickDiscount = () => {
   }
 };
 
-const pickCategory = async () => {
-  let categories = SEED_CATEGORIES;
-
-  try {
-    const dbCategories = await Items.distinct('category');
-    const normalizedDbCategories = [
-      ...new Set(
-        dbCategories
-          .map((c) => (typeof c === 'string' ? c.trim().toLowerCase() : ''))
-          .filter(Boolean)
-      ),
-    ];
-    if (normalizedDbCategories.length > 0) {
-      categories = normalizedDbCategories;
-    }
-  } catch (_) {
-  }
-
-  if (categories.length === 0) {
-    throw new Error('Kategori item tidak tersedia');
-  }
-
-  return categories[crypto.randomInt(categories.length)];
-};
+const pickCategory = () => CATEGORIES[crypto.randomInt(CATEGORIES.length)];
 
 // Batasan 1 hari 1x spin
 const todayWIB = () =>
